@@ -54,3 +54,34 @@ contract TalentPoints {
     event Paused();
     event Unpaused();
     event OwnershipTransferred(address indexed oldOwner, address indexed newOwner);
+    /* -------------------------------------------------------------------------- */
+    /*                                MODIFIERS                                    */
+    /* -------------------------------------------------------------------------- */
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not owner");
+        _;
+    }
+
+    modifier notPaused() {
+        require(!paused, "Contract paused");
+        _;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                                  INIT                                      */
+    /* -------------------------------------------------------------------------- */
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                                OWNER ACTIONS                                */
+    /* -------------------------------------------------------------------------- */
+
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "Zero address");
+        emit OwnershipTransferred(owner, newOwner);
+        owner = newOwner;
+    }
