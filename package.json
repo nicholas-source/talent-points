@@ -1,0 +1,26 @@
+{
+  "name": "base-talent-automation",
+  "version": "1.0.0",
+  "description": "Automated smart contract interactions on Base for Talent Protocol",
+  "scripts": {
+    "deploy:testnet": "hardhat run scripts/deploy.js --network baseSepolia",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network base",
+    "interact:testnet": "hardhat run scripts/interact.js --network baseSepolia",
+    "interact:mainnet": "hardhat run scripts/interact.js --network base",
+    "setup:testnet": "hardhat run scripts/setup.js --network baseSepolia",
+    "setup:mainnet": "hardhat run scripts/setup.js --network base",
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "keywords": ["base", "ethereum", "talent-protocol", "web3"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "node-cron": "^3.0.3"
+  }
+}
