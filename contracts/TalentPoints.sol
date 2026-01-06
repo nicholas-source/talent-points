@@ -27,3 +27,30 @@ contract TalentPoints {
     mapping(address => uint256) public lastClaimAt;
     uint256 public claimAmount = 10;
     uint256 public claimCooldown = 1 days;
+
+    // Example struct
+    struct UserProfile {
+        string username;
+        uint256 createdAt;
+        uint256 score;
+    }
+
+    mapping(address => UserProfile) public profiles;
+
+    // Dynamic array example
+    string[] public announcements;
+
+    /* -------------------------------------------------------------------------- */
+    /*                                    EVENTS                                   */
+    /* -------------------------------------------------------------------------- */
+
+    event PointsMinted(address indexed to, uint256 amount);
+    event PointsClaimed(address indexed user, uint256 amount);
+    event PointsTransferred(address indexed from, address indexed to, uint256 amount);
+    event PointsStaked(address indexed user, uint256 amount);
+    event PointsUnstaked(address indexed user, uint256 amount);
+    event ProfileUpdated(address indexed user, string username);
+    event AnnouncementAdded(string message);
+    event Paused();
+    event Unpaused();
+    event OwnershipTransferred(address indexed oldOwner, address indexed newOwner);
