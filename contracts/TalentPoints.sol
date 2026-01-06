@@ -54,6 +54,7 @@ contract TalentPoints {
     event Paused();
     event Unpaused();
     event OwnershipTransferred(address indexed oldOwner, address indexed newOwner);
+
     /* -------------------------------------------------------------------------- */
     /*                                MODIFIERS                                    */
     /* -------------------------------------------------------------------------- */
@@ -198,3 +199,36 @@ contract TalentPoints {
         // by summing 'totalStaked' and known minted balances off-chain if needed.
         return (0, totalStaked);
     }
+
+    /* -------------------------------------------------------------------------- */
+    /*                              EMERGENCY / ADMIN                              */
+    /* -------------------------------------------------------------------------- */
+
+    /// @notice Owner can recover points from the contract's tracked pool (owner-only admin tool)
+    /// This is purely for maintenance on testnets / demos and does not interact with ETH.
+    function adminAdjustPoints(address user, int256 delta) external onlyOwner {
+        if (delta >= 0) {
+            points[user] += uint256(delta);
+            emit PointsMinted(user, uint256(delta));
+        } else {
+            uint256 remove = uint256(-delta);
+            require(points[user] >= remove, "Not enough points to remove");
+            points[user] -= remove;
+            // emit event as transfer to owner for visibility
+            emit PointsTransferred(user, owner, remove);
+        }
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                                FALLBACKS                                    */
+    /* -------------------------------------------------------------------------- */
+
+    // refuse incoming ETH to avoid accidental deposits
+    receive() external payable {
+        revert("This contract does not accept ETH");
+    }
+
+    fallback() external payable {
+        revert("This contract does not accept ETH");
+    }
+}
