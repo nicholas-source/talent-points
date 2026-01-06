@@ -141,3 +141,29 @@ contract TalentPoints {
         totalStaked += amount;
         emit PointsStaked(msg.sender, amount);
     }
+
+    function unstakePoints(uint256 amount) external notPaused {
+        require(staked[msg.sender] >= amount, "Not enough staked");
+        staked[msg.sender] -= amount;
+        points[msg.sender] += amount;
+        totalStaked -= amount;
+        emit PointsUnstaked(msg.sender, amount);
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                               USER PROFILE                                  */
+    /* -------------------------------------------------------------------------- */
+
+    function setProfile(string calldata username) external notPaused {
+        // preserve existing score if already set
+        profiles[msg.sender] = UserProfile({
+            username: username,
+            createdAt: profiles[msg.sender].createdAt == 0 ? block.timestamp : profiles[msg.sender].createdAt,
+            score: profiles[msg.sender].score
+        });
+        emit ProfileUpdated(msg.sender, username);
+    }
+
+    function updateScore(uint256 newScore) external notPaused {
+        profiles[msg.sender].score = newScore;
+    }
