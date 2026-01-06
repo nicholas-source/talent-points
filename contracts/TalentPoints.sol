@@ -112,3 +112,32 @@ contract TalentPoints {
     /* -------------------------------------------------------------------------- */
     /*                               POINTS / CLAIMS                               */
     /* -------------------------------------------------------------------------- */
+
+    /// @notice Claim a small amount of free points once per cooldown period
+    function claimFreePoints() external notPaused {
+        require(block.timestamp >= lastClaimAt[msg.sender] + claimCooldown, "Claim cooldown");
+        lastClaimAt[msg.sender] = block.timestamp;
+        points[msg.sender] += claimAmount;
+        emit PointsClaimed(msg.sender, claimAmount);
+    }
+
+    /// @notice Transfer internal points to another user
+    function transferPoints(address to, uint256 amount) external notPaused {
+        require(to != address(0), "Zero address");
+        require(points[msg.sender] >= amount, "Insufficient points");
+        points[msg.sender] -= amount;
+        points[to] += amount;
+        emit PointsTransferred(msg.sender, to, amount);
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                                 STAKING                                     */
+    /* -------------------------------------------------------------------------- */
+
+    function stakePoints(uint256 amount) external notPaused {
+        require(points[msg.sender] >= amount, "Not enough points");
+        points[msg.sender] -= amount;
+        staked[msg.sender] += amount;
+        totalStaked += amount;
+        emit PointsStaked(msg.sender, amount);
+    }
