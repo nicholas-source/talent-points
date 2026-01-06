@@ -85,3 +85,30 @@ contract TalentPoints {
         emit OwnershipTransferred(owner, newOwner);
         owner = newOwner;
     }
+
+    function pause() external onlyOwner {
+        paused = true;
+        emit Paused();
+    }
+
+    function unpause() external onlyOwner {
+        paused = false;
+        emit Unpaused();
+    }
+
+    /// @notice Owner can mint internal points to any account (no ETH involved)
+    function mintPoints(address to, uint256 amount) external onlyOwner notPaused {
+        require(to != address(0), "Zero address");
+        points[to] += amount;
+        emit PointsMinted(to, amount);
+    }
+
+    /// @notice Owner can change claim parameters
+    function setClaimParams(uint256 _amount, uint256 _cooldown) external onlyOwner {
+        claimAmount = _amount;
+        claimCooldown = _cooldown;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                               POINTS / CLAIMS                               */
+    /* -------------------------------------------------------------------------- */
