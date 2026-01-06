@@ -167,3 +167,34 @@ contract TalentPoints {
     function updateScore(uint256 newScore) external notPaused {
         profiles[msg.sender].score = newScore;
     }
+
+    /* -------------------------------------------------------------------------- */
+    /*                               ANNOUNCEMENTS                                 */
+    /* -------------------------------------------------------------------------- */
+
+    function addAnnouncement(string calldata message) external onlyOwner {
+        announcements.push(message);
+        emit AnnouncementAdded(message);
+    }
+
+    function getAnnouncements() external view returns (string[] memory) {
+        return announcements;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /*                            UTILITY / VIEW FUNCTIONS                          */
+    /* -------------------------------------------------------------------------- */
+
+    function getMyProfile() external view returns (UserProfile memory) {
+        return profiles[msg.sender];
+    }
+
+    function getMyPointsAndStake() external view returns (uint256 myPoints, uint256 myStaked) {
+        return (points[msg.sender], staked[msg.sender]);
+    }
+
+    function getContractPointTotals() external view returns (uint256 totalPointSupply, uint256 _totalStaked) {
+        // there is no enforced total supply here; this function approximates the tracked totals
+        // by summing 'totalStaked' and known minted balances off-chain if needed.
+        return (0, totalStaked);
+    }
